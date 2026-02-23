@@ -1,0 +1,43 @@
+stages:
+
+  - test
+
+
+
+# This tells GitLab to set up a Python environment in the cloud
+
+variables:
+
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+
+
+cache:
+
+  paths:
+
+    - .cache/pip
+
+    - venv/
+
+
+
+test_job:
+
+  stage: test
+
+  image: python:3.9
+
+  script:
+
+    - python -m venv venv
+
+    - source venv/bin/activate
+
+    - pip install pandas faker
+
+    - python -m unittest test_transform.py
+
+  only:
+
+    - main
